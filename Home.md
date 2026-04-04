@@ -4,6 +4,7 @@ A family chore management system designed for a wall-mounted iPad. Gamifies hous
 
 ## Quick Links
 
+- [Getting Started](Getting-Started) — New user guide for parents, kids, and families
 - [Screenshots](Screenshots) — Visual tour of the app
 - [Kid Experience](Kid-Experience) — Dashboard, chore completion, rewards
 - [Admin Guide](Admin-Guide) — Managing chores, users, points, and rewards
