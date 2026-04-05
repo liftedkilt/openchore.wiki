@@ -9,6 +9,7 @@ A family chore management system designed for a wall-mounted iPad. Gamifies hous
 - [Kid Experience](Kid-Experience) — Dashboard, chore completion, rewards
 - [Admin Guide](Admin-Guide) — Managing chores, users, points, and rewards
 - [Ambient Dashboard](Ambient-Dashboard) — Wall-mounted family overview
+- [AI Features](AI-Features) — Photo review, TTS, and Ollama setup
 
 ## Overview
 
@@ -24,3 +25,5 @@ OpenChore turns household chores into a game. Kids earn points for completing ta
 - **PWA support**: Fullscreen home screen app on iOS/Android
 - **Ambient dashboard**: Wall-mounted race graph for family overview
 - **Per-kid theming**: 4 themes with custom sounds, icons, and colors
+- **AI photo review**: Automatic chore verification via Gemma 4 vision model
+- **Text-to-speech audio**: Kid-friendly audio descriptions via Kokoro TTS

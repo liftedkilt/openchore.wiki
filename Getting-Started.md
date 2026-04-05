@@ -51,7 +51,11 @@ Go to the **Rewards** tab and create things your kids can spend points on:
 
 > **Tip:** Use the **Stock** field to limit redemptions (e.g., "Skip a Chore" with stock of 3 per week).
 
-### 5. Install on Your iPad
+### 5. (Optional) Enable AI Features
+
+If you're running the AI stack (`docker compose --profile ai up`), you can turn on automatic photo review and text-to-speech audio. Go to **Settings** in the admin panel and enable AI Photo Review — chores that require photos will be reviewed automatically, giving kids instant feedback. You can also enable TTS to generate audio descriptions for younger kids. See [AI Features](AI-Features) for full setup details.
+
+### 6. Install on Your iPad
 
 For the best experience, add OpenChore to your iPad's home screen:
 
@@ -59,7 +63,7 @@ For the best experience, add OpenChore to your iPad's home screen:
 2. Tap the Share button → **Add to Home Screen**
 3. The app will launch fullscreen without Safari's address bar
 
-### 6. Set Up the Wall Display
+### 7. Set Up the Wall Display
 
 Navigate to the profile selection screen and tap **Wall Display** to enter the ambient dashboard. This shows a live race graph of who's winning the chore race that day — great motivation.
 

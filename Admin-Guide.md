@@ -56,4 +56,4 @@ View each kid's point balance and manually adjust points with a reason note. Ful
 ## Other Tabs
 - **Approvals** — review pending chore completions that require parent approval (with photos)
 - **Log** — full transaction history with undo capability
-- **Settings** — system configuration, API tokens, webhooks
+- **Settings** — system configuration, API tokens, webhooks, and [AI features](AI-Features) (photo review, TTS, Ollama/Kokoro endpoints)
