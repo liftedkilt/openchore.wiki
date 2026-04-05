@@ -9,7 +9,7 @@ A family chore management system designed for a wall-mounted iPad. Gamifies hous
 - [Kid Experience](Kid-Experience) — Dashboard, chore completion, rewards
 - [Admin Guide](Admin-Guide) — Managing chores, users, points, and rewards
 - [Ambient Dashboard](Ambient-Dashboard) — Wall-mounted family overview
-- [AI Features](AI-Features) — Photo review, TTS, and Ollama setup
+- [AI Features](AI-Features) — Photo review, TTS, and AI setup
 
 ## Overview
 

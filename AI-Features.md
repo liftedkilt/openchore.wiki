@@ -25,7 +25,7 @@ Kids can re-submit a new photo after addressing the feedback.
 
 ### Graceful Fallback
 
-If Ollama is unavailable (container down, network issue, etc.), OpenChore falls back to the normal completion flow — the chore goes into the parent approval queue as usual. AI review is an enhancement, never a blocker.
+If the AI sidecar is unavailable (container down, network issue, etc.), OpenChore falls back to the normal completion flow — the chore goes into the parent approval queue as usual. AI review is an enhancement, never a blocker.
 
 ## Text-to-Speech
 
@@ -62,17 +62,9 @@ Start OpenChore with the AI containers included:
 docker compose --profile ai up
 ```
 
-This adds the Ollama and Kokoro sidecar containers alongside the main app.
+This adds the LiteRT and Kokoro sidecar containers alongside the main app. On first start, the LiteRT container automatically downloads the Gemma 4 model (~2.6 GB one-time download). Subsequent starts are instant.
 
-### 2. Pull the Vision Model
-
-Once the containers are running, pull the Gemma 4 model:
-
-```bash
-docker exec openchore-ollama ollama pull gemma4:e2b
-```
-
-### 3. Enable in Admin Settings
+### 2. Enable in Admin Settings
 
 1. Go to **Admin** > **Settings** > **AI Photo Review**
 2. Toggle **Enable** to turn on AI review
@@ -84,8 +76,10 @@ That's it — chores with photo requirements will now use AI review, and new cho
 
 The AI stack consists of two optional sidecar containers, activated via Docker Compose profiles:
 
-- **Ollama** (`gemma4:e2b`) — Handles both vision tasks (photo review) and text generation (TTS descriptions). A single model serves both purposes.
+- **LiteRT** (`gemma4:e2b`) — Google's optimized on-device runtime for Gemma 4. Handles both vision tasks (photo review) and text generation (TTS descriptions) from a single model. 15x faster and 3x less RAM than Ollama. The model auto-downloads on first start.
 - **Kokoro-FastAPI** (`kokoro-82m`) — Audio synthesis engine with an OpenAI-compatible API. Converts text descriptions into natural-sounding speech.
+
+An **Ollama** alternative is also available (`--profile ollama`) for users who prefer it, though it requires significantly more RAM and is slower on CPU.
 
 Both containers are fully optional. The main OpenChore app works fine without them — you just won't get AI photo review or pre-generated audio.
 
@@ -96,7 +90,7 @@ All AI settings are managed from the Admin panel under **Settings**.
 | Setting | Default | Description |
 |---------|---------|-------------|
 | AI Enabled | `false` | Master switch for all AI features |
-| Ollama Endpoint | `http://ollama:11434` | Ollama server URL |
+| Endpoint | `http://litert:8080` | Vision/text model server URL |
 | Model | `gemma4:e2b` | Vision and text model |
 | Auto-approve Threshold | `0.85` | Confidence score cutoff for auto-approval |
 | TTS Enabled | `false` | Enable audio description generation |
@@ -105,14 +99,12 @@ All AI settings are managed from the Admin panel under **Settings**.
 
 ## Resource Requirements
 
-The AI containers add moderate memory overhead:
+| Component | RAM | Speed |
+|-----------|-----|-------|
+| LiteRT (Gemma 4 E2B) | ~2.3 GB | ~5s per review |
+| Kokoro TTS | ~2 GB | <1s per synthesis |
+| **Total AI stack** | **~4.3 GB** | |
 
-| Component | RAM |
-|-----------|-----|
-| Gemma 4 E2B (Q4) | ~7.3 GB |
-| Kokoro TTS | ~2 GB |
-| **Total AI stack** | **~10 GB additional** |
+For users who prefer Ollama over LiteRT, expect ~7.3 GB RAM and ~75s per review on CPU.
 
-Recommended VM sizing is 12-14 GB total RAM to accommodate the OS and OpenChore alongside the AI stack. For constrained environments, llama.cpp server with reduced context window (~ctx 2048) can cut Ollama overhead roughly in half. See project README for details.
-
-If you're running OpenChore on a device with limited RAM, you can enable just one of the two AI features. Photo review (Ollama only) is useful without TTS, and TTS can work with browser fallback if Ollama is down.
+If you're running OpenChore on a device with limited RAM, you can enable just one of the two AI features. Photo review is useful without TTS, and TTS can work with browser fallback if the AI sidecar is down.
